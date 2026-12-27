@@ -1,0 +1,22 @@
+codigo,bloco,kit,destino
+1,LED,1,https://crietiva.web.ua.pt/leds/
+2,Interruptor,1,https://crietiva.web.ua.pt/switchs/
+3,Botão de pressão,1,https://crietiva.web.ua.pt/push-buttons/
+4,Besouro,1,https://crietiva.web.ua.pt/buzzer/
+5,Fio reto,1,https://crietiva.web.ua.pt/fio/
+6,Fio em L,1,https://crietiva.web.ua.pt/fio/
+7,Fio em T,1,https://crietiva.web.ua.pt/fio/
+8,Fio em cruz,1,https://crietiva.web.ua.pt/fio/
+9,Cruzamento,1,https://crietiva.web.ua.pt/fio/
+A,Resistência 220 Ω,2,https://crietiva.web.ua.pt/resistencias/
+B,Resistência 1 kΩ,2,https://crietiva.web.ua.pt/resistencias/
+C,"Resistência 4,7 kΩ",2,https://crietiva.web.ua.pt/resistencias/
+D,Resistência 10 kΩ,2,https://crietiva.web.ua.pt/resistencias/
+E,Potenciómetro 10 kΩ,2,https://crietiva.web.ua.pt/potenciometro/
+F,LDR,2,https://crietiva.web.ua.pt/sensor-ldr/
+G,Condensador 470 µF,3,https://crietiva.web.ua.pt/condensadores/
+H,Díodo 1N4007,3,https://crietiva.web.ua.pt/diodos/
+I,"Zener 3,3 V",3,https://crietiva.web.ua.pt/diodos/
+J,Transístor BC547,3,https://crietiva.web.ua.pt/transistores/
+K,Bateria 5 V,1,https://crietiva.web.ua.pt/bateria/
+L,Microcontrolador,3,https://crietiva.web.ua.pt/microcontrolador/

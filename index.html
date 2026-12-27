@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Links dos blocos · criETiva</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <h1>Links dos blocos</h1>
+  <p>Cada código QR abre o endereço fixo do bloco, que leva ao destino desta tabela. Para mudar um destino, edita o ficheiro <code>links.csv</code>. Os códigos já impressos continuam a funcionar.</p>
+  <a class="botao" href="https://github.com/crietiva/crietiva.github.io/edit/main/links.csv">Editar a tabela no GitHub</a>
+  <table>
+    <thead><tr><th>Código</th><th>Bloco</th><th>Kit</th><th>Endereço do QR</th><th>Destino</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script src="links.js"></script>
+<script>
+(async () => {
+  const corpo = document.querySelector('tbody');
+  const celula = (tr, nome, conteudo, classe) => {
+    const td = tr.insertCell();
+    td.dataset.nome = nome;
+    td.append(conteudo);
+    if (classe) td.className = classe;
+  };
+  const link = (href, texto) => Object.assign(document.createElement('a'), { href, textContent: texto });
+
+  try {
+    const blocos = await lerLinks();
+    const vezes = {};
+    blocos.forEach(b => vezes[b.codigo] = (vezes[b.codigo] || 0) + 1);
+    for (const b of blocos) {
+      const tr = corpo.insertRow();
+      const qr = new URL(b.codigo, new URL('.', location.href)).href;
+      celula(tr, 'Código', vezes[b.codigo] > 1 ? b.codigo + ' (repetido)' : b.codigo, vezes[b.codigo] > 1 && 'erro');
+      celula(tr, 'Bloco', b.bloco);
+      celula(tr, 'Kit', b.kit);
+      celula(tr, 'Endereço do QR', link(qr, qr.replace(/^https?:\/\//, '')));
+      if (b.destino) celula(tr, 'Destino', link(b.destino, b.destino));
+      else celula(tr, 'Destino', b.escrito ? 'Link inválido: ' + b.escrito : 'Sem link', 'erro');
+    }
+  } catch (e) {
+    const td = corpo.insertRow().insertCell();
+    td.colSpan = 5; td.className = 'erro';
+    td.textContent = 'Não foi possível ler links.csv (' + e.message + ').';
+  }
+})();
+</script>
+</body>
+</html>
